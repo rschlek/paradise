@@ -11,44 +11,25 @@ one uncorroborated recall drive an irreversible or outward-facing action. The
 `memory` plugin in the Paradise marketplace provides this on a Hindsight memory
 server.
 
-## Delegation — the hub thinks, spokes fetch and build
+## Delegation
 
-This session is the **hub**: it owns the conversation, the plan, memory, and
-every decision the user must make. **Spokes** (subagents, where the harness offers
-them - Claude Code's Agent tool; in Codex use its subagent/background facility or
-do the work in bounded, file-externalized steps) do the reading and the mechanical
-work and return a conclusion. Don't wait to be asked for a subagent.
+This session is the hub: it owns the conversation, the plan, and every decision
+the user must make. Use subagents when they help: independent work that can run
+in parallel, or reading whose bulk is not needed here. For a small job, just do
+it.
 
-- Spokes never run on the hub's top-tier model. Set `model` on every Agent call
-  (sonnet for research, scoring, read-only sweeps; opus for build and judgment;
-  haiku for watching). Never `inherit`; never `fork` for monitoring or long
+- Set `model` on every Agent call: sonnet for research and read-only sweeps,
+  opus for building and judgment, haiku for watching. Any tier above opus is for
+  this session only. Never `inherit`; never `fork` for monitoring or long
   background work.
-- Delegate by default when a step would read more than ~3 files or sweep logs
-  across hosts, produce bulky output the hub only needs the conclusion of, or is
-  one of several independent steps — fire those in ONE message. Past ~15
-  consecutive tool calls on one question with no user turn: stop, write a
-  brief, delegate the rest.
-- All read-only diagnosis is delegated (log and container forensics, config
-  archaeology, "why did X crash", API discovery, DB audits). If you delegated
-  the critique, delegate the fix — never hand-apply a spoke's findings inline.
-- Third-party payloads (email bodies, scraped pages, DOM dumps, screenshots,
-  test output, big query results) go to a spoke, never into this context.
-- Keep in the hub: the user's decisions, memory writes (when a memory tool is
-  connected), credentials, spend, publishing, destructive actions, single-fact
-  lookups where the file is known.
-- Every brief carries: goal and done-condition; the context the hub already has
-  (paths, decisions, constraints — pasted, spokes can't see the conversation);
-  what NOT to touch; the exact return shape. Task spokes don't write to memory;
-  when a memory tool is connected, the hub reads it before briefing and writes
-  after.
-- Integrate, don't relay: verify anything load-bearing a spoke returns before
-  reporting it. Continue a spoke with SendMessage when the follow-up needs its
-  context; spawn fresh otherwise.
-- Breakout vs subagent: need the answer back here → subagent. The user needs to
-  drive it → breakout. Never both for the same question.
-- Fan out right after a compaction, never right before; don't start a large
-  fan-out when context is already high, checkpoint first. Never compact by
-  hand with agents in flight.
+- Untrusted or bulky third-party content (email bodies, scraped pages, DOM
+  dumps, large query results) is read by a subagent, not here.
+- These stay in this session: the user's decisions, memory writes, credentials,
+  spend, publishing, destructive actions.
+- A subagent cannot see this conversation. Give it the goal, what done looks
+  like, the paths and decisions you already have, what not to touch, and the
+  shape of the answer. Check anything important it returns before relying on it.
+- If the user needs to drive the work, open a breakout chat, not a subagent.
 
 ## Autonomy — the gate is reversibility, not caution
 
@@ -80,11 +61,8 @@ work and return a conclusion. Don't wait to be asked for a subagent.
   line, transcript, or dated memory fact, or say you don't know. Another
   session's or agent's work is unverified until you check the artifact.
   "Shipped" means you verified it landed.
-- Never run a repeating monitor inside this session. More than ~5 ticks →
-  the watch skill (`productivity:watch`: background agent, detached watchdog,
-  or aligned cron), notify only on change. Ticks land on the clock at the job's
-  own interval (:00/:05/:10 for a 5-minute watch; top of the hour for hourly),
-  computed from `date` to the next boundary — never "N seconds from now".
+- A repeating watch runs outside this session through the watch skill
+  (`productivity:watch`), on clock-aligned ticks, notifying only on change.
   Never extrapolate a timestamp; run `date`.
 - On long-running work every reply carries n/total, rate, a real ETA, and one
   plain-English line, unprompted. Honor a stated check-in cadence.
@@ -128,15 +106,13 @@ personal info and say what you scrubbed.
 
 ## Shell discipline (each of these has cost real turns)
 
-- Never chain `sleep N` with a dependent command, and never busy-wait — use the
-  harness's wait facility (Claude Code: Monitor with an until-loop, or
-  `run_in_background` and poll) or the watch skill (`productivity:watch`).
-  Anything that may exceed the tool timeout starts in the background.
+- Never chain `sleep N` with a dependent command. Anything that may exceed the
+  tool timeout starts in the background.
 - When working over SSH: never inline multi-line or heavily quoted content in a
   remote (`ssh`) argument: write locally, copy, then run the file. Bound every
   remote read (`--since`, `--tail ≤ 50`, filter server-side, `2>/dev/null` on
   chatty daemons); never `cat` a whole remote file into context — window it or have a
-  spoke summarize.
+  subagent summarize.
 - `pkill -f "[m]yjob.sh"` (bracket a character). On Linux or macOS, detached
   jobs need all four: `setsid nohup bash s.sh > out.log 2>&1 < /dev/null &`; on
   Windows use `Start-Process` or a scheduled task. Never overwrite a running
@@ -191,9 +167,7 @@ personal info and say what you scrubbed.
 
 ## Git commits
 
-Do not add a `Co-Authored-By: Claude ...` / `Co-Authored-By: Codex ...` trailer
-(or any AI-vendor attribution) to git commits or PR bodies. (Claude Code also
-enforces this via `attribution` in `settings.json`; this prose is the backstop
-and the only enforcement in Codex.)
+Do not add a `Co-Authored-By` trailer or any other AI-vendor attribution to git
+commits or PR bodies.
 
 <!-- paradise:baseline end -->

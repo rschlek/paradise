@@ -87,8 +87,8 @@ installing:
 [`claudemd.baseline.md`](plugins/paradise/skills/claude-code-setup/assets/claudemd.baseline.md).
 In short:
 
-- Hub and spokes: the main session plans and decides; subagents do the reading
-  and building, each pinned to a cheaper model.
+- Delegation is a judgment call: the main session plans and decides, and uses
+  subagents where they help, each with its model set on purpose.
 - Reversible actions are done without asking; irreversible or destructive ones
   are confirmed first, on a concrete list.
 - No secrets in the chat; interactive logins go through a shared terminal pane
