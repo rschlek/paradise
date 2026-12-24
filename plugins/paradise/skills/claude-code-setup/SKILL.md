@@ -1,17 +1,12 @@
 ---
 name: claude-code-setup
 description: >-
-  Set up the user's GLOBAL Claude Code config on the current device with a
-  portable baseline: shared preferences and the statusline script into
-  ~/.claude/settings.json, plus the whole-machine behavioral baseline block in
-  ~/.claude/CLAUDE.md AND, when Codex is present, the identical block in
-  ~/.codex/AGENTS.md. Backs up each file first and never touches the user's own
-  text outside its markers. Use when the user is setting up a new or
-  reinstalled machine, or says "set up my claude settings", "configure claude",
-  "claude-code-setup", "apply the Paradise baseline", or "bootstrap claude
-  settings". Do NOT use to register marketplaces or install plugins (that is
-  paradise:setup), to configure a specific plugin's settings, to edit a
-  project-level .claude/settings.json or CLAUDE.md, or to set env vars.
+  Applies the portable baseline to the user's global Claude Code config: shared
+  settings and statusline, plus the guidance block in ~/.claude/CLAUDE.md and,
+  when Codex is present, ~/.codex/AGENTS.md. Use on a new or reinstalled
+  machine, or for "set up my claude settings", "configure claude", "apply the
+  Paradise baseline" or "bootstrap claude settings". Not for installing plugins
+  (paradise:setup), one plugin's settings, project-level files or env vars.
 ---
 
 # Claude Code Setup

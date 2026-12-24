@@ -90,9 +90,9 @@ an agent's is `<plugin>:<agent>`.
 3. Copy `skill-template/` to `plugins/<plugin>/skills/<name>/` and write it to
    these conventions: generic voice ("the user", never a person's name),
    portable (bundled files by relative path or `${CLAUDE_PLUGIN_ROOT}`, no
-   absolute paths), under about 100 lines, and a description that says what it
-   does, "Use when" with literal trigger phrases, and "Do NOT use for" naming
-   the nearest neighbors. `name` equals the directory name.
+   absolute paths), under about 100 lines, and a description of about 400
+   characters: what it does in one clause, "Use when" with literal trigger
+   phrases, and "Not for" naming the nearest neighbors. `name` equals the directory name.
 4. Add it to the plugin's `README.md` and manifest description.
 5. Run the validator, then commit just that skill's paths and push.
 

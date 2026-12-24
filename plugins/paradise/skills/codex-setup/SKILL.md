@@ -1,13 +1,12 @@
 ---
 name: codex-setup
 description: >-
-  Set up Codex on the current device with the global features other workflows
-  rely on: plugin hooks enabled, the user's choice on Codex's built-in memories,
-  and one-time hook trust, all in ~/.codex/config.toml with unrelated
-  configuration preserved. Use on a new or reinstalled machine, for "set up
-  Codex", "configure Codex", "codex-setup", or missing plugin hooks in Codex.
-  Do NOT use for Claude Code's global settings (paradise:claude-code-setup),
-  for installing plugins (paradise:setup), or for terminal configuration.
+  Sets up Codex's global features in ~/.codex/config.toml: plugin hooks, the
+  built-in memories choice and one-time hook trust. Use on a new or reinstalled
+  machine, for "set up Codex", "configure Codex" or "codex-setup", or when
+  plugin hooks are missing in Codex. Not for Claude Code's settings
+  (paradise:claude-code-setup), installing plugins (paradise:setup) or the
+  terminal.
 ---
 
 # Codex setup

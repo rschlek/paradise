@@ -1,15 +1,13 @@
 ---
 name: setup
 description: >-
-  Set up Claude Code (and Codex, when present) in the terminal from the
-  Paradise marketplace: register the marketplace, ask one batch of questions,
-  install the chosen plugins, apply the portable baseline, and hand off to
-  terminal setup, with backups and an undo path. Use when the user says "set me
-  up with Paradise", "install Paradise", "copy this terminal setup", "set up
-  Claude Code in the terminal", "run paradise setup", or pastes the Paradise
-  repository link and asks to be set up. Do NOT use to change only the
-  settings and guidance baseline (paradise:claude-code-setup), only Codex
-  features (paradise:codex-setup), or to author a plugin or skill.
+  Sets up Claude Code, and Codex when present, from the Paradise marketplace:
+  asks one batch of questions, installs the chosen plugins and applies the
+  baseline, with backups and an undo path. Use for "set me up with Paradise",
+  "install Paradise", "copy this terminal setup", "set up Claude Code in the
+  terminal", or a pasted Paradise repository link with a request to be set up.
+  Not for only the settings baseline (paradise:claude-code-setup) or only Codex
+  (paradise:codex-setup).
 ---
 
 # Paradise setup
